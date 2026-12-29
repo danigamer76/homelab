@@ -17,12 +17,12 @@ Activé en Docker Desktop el arranque al iniciar sesión, para que Uptime Kuma v
 
 ## Monitores creados
 
-| Nombre            | Tipo  | Objetivo                  | Intervalo | Aviso por |
-|-------------------|-------|---------------------------|-----------|-----------|
-| Ping - Pi         | Ping  | 192.168.1.111             | 60 s      | Pendiente |
-| TCP - Pi puerto 53 | TCP  | 192.168.1.111:53          | 60 s      | Pendiente |
-| DNS - ejemplo.com | DNS   | ejemplo.com, servidor 192.168.1.111 | 60 s | Pendiente |
-| HTTP - Pi-hole web | HTTP | http://192.168.1.111/admin | 60 s     | Pendiente |
+| Nombre | Tipo | Objetivo | Intervalo | Aviso por |
+|--------|------|----------|-----------|-----------|
+| PING - 192.168.1.111 | Ping | 192.168.1.111 | 60 s | Telegram |
+| TCP Port - 192.168.1.111 | TCP | 192.168.1.111, puerto 53 | 60 s | Telegram |
+| DNS - ejemplo.com | DNS | ejemplo.com, servidor DNS 192.168.1.111 | 60 s | Telegram |
+| HTTP(s) - http://192.168.1.111/admin | HTTP(s) | http://192.168.1.111/admin | 60 s | Telegram |
 
 Reintentos antes de avisar: 2. El aviso se envía a un bot de Telegram propio. El token del bot no está en este repositorio.
 
@@ -31,15 +31,21 @@ Reintentos antes de avisar: 2. El aviso se envía a un bot de Telegram propio. E
 ## Prueba de alerta
 La prueba deja la red sin DNS unos minutos, así que la hice cuando no molestaba.
 1. En la Pi: `sudo systemctl stop pihole-FTL` a las 22:43.
-2. Monitores que pasaron a rojo: DNS,HTTPS y TCP Port. El Ping se mantuvo en verde.
+2. Pasaron a rojo tres monitores: DNS, HTTP(s) y TCP Port. El Ping se mantuvo en verde, porque la Pi seguía encendida.
 3. Arranqué el servicio con `sudo systemctl start pihole-FTL` a las 22:48.
+
+| Monitor | Aviso de caída | Aviso de recuperación |
+|---------|----------------|-----------------------|
+| HTTP(s) | 22:47 | 22:48 |
+| TCP Port | 22:48 | 22:49 |
+| DNS | 22:48 | 22:48 |
 
 ![Avisos de Telegram durante la prueba](../images/uptime-kuma-telegram-alertas.jpeg)
 
 ## Problemas y soluciones
 - **Docker no arrancaba el contenedor.** El primer `docker run` dio `failed to connect to the docker API`. El motor de Docker no estaba en marcha: abrí Docker Desktop, esperé a que arrancara, comprobé con `docker info` y repetí el comando. Después activé el inicio automático de Docker Desktop, para que Uptime Kuma vuelva solo tras reiniciar el PC.
 - **Elegir la base de datos.** Al abrir la interfaz pedía elegir entre SQLite, MariaDB integrada o MariaDB externa. Elegí SQLite porque es la recomendada para instalaciones pequeñas, como las cuatro comprobaciones que tengo.
-- **El aviso podía depender de lo que se monitoriza.** Mi PC usa la Pi como único DNS, así que si la Pi cae, el contenedor podría no resolver `api.telegram.org` y no avisar justo cuando hace falta. Lo comprobé con la prueba real: los avisos llegaron con la Pi parada.
+- **El aviso podía depender de lo que se monitoriza.** Mi PC tiene la Pi como DNS principal, así que si la Pi cae, el contenedor podría no resolver `api.telegram.org` y no avisar justo cuando hace falta. En la prueba real los avisos llegaron con la Pi parada. Mi PC tiene además el router como DNS secundario, lo que probablemente lo explica, aunque no lo he comprobado.
 
 ## Limitaciones
 - Solo vigila mientras mi PC está encendido y con el contenedor en marcha.
