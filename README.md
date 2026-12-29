@@ -4,9 +4,9 @@ Proyecto personal para practicar administración de sistemas, redes y monitoriza
 
 ## Entorno
 
-- Raspberry Pi Zero 2 W (512 MB de RAM), Raspberry Pi OS: **RELLENA versión**
-- PC de sobremesa con Windows 11 Pro (monitorización y recepción de logs)
-- Router doméstico: **RELLENA modelo si quieres**
+- Raspberry Pi Zero 2 W (512 MB de RAM)
+- Sistema: Debian GNU/Linux 12 (bookworm), arm64
+- PC de sobremesa con Windows 11 Pro (previsto: monitorización y recepción de logs)
 
 ## Proyectos
 
