@@ -24,7 +24,7 @@ Activé en Docker Desktop el arranque al iniciar sesión, para que Uptime Kuma v
 | DNS - ejemplo.com | DNS   | ejemplo.com, servidor 192.168.1.111 | 60 s | Pendiente |
 | HTTP - Pi-hole web | HTTP | http://192.168.1.111/admin | 60 s     | Pendiente |
 
-Reintentos antes de avisar: [2]. El aviso se envía a un bot de Telegram propio. El token del bot no está en este repositorio.
+Reintentos antes de avisar: 2. El aviso se envía a un bot de Telegram propio. El token del bot no está en este repositorio.
 
 ![Panel de Uptime Kuma](../images/uptime-kuma-monitores.png)
 
