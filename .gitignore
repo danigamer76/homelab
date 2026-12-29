@@ -1,0 +1,16 @@
+# Copias y exportaciones
+*.tar.gz
+*.tgz
+*.zip
+*.bak
+teleporter*
+# Bases de datos y logs
+*.db
+*.log
+# Secretos
+.env
+*secret*
+*.pem
+*.key
+setupVars.conf
+pihole.toml
