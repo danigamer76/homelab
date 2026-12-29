@@ -10,7 +10,6 @@ Tener un servidor DNS local que filtre dominios de publicidad y rastreo en toda 
 - Nombre del equipo: pi2Whole
 
 ## Pasos
-> Instalado en `JUNIO/2026`. `Documentado el 22/12/2026 a partir del estado actual de la Pi.`
 
 1. **Instalación:** 
     Una vez instalado el SO para el funcionamiento de la Raspberry, desde la propia pagina de pi-hole mediante el comando
@@ -21,6 +20,7 @@ Tener un servidor DNS local que filtre dominios de publicidad y rastreo en toda 
     Mi PC (con IP fija y DNS manual) usa la Pi como único servidor DNS, configurado a mano en el adaptador Ethernet de Windows. Lo comprobé con `ipconfig /all` y `nslookup`. Para los demás dispositivos de la red: [PENDIENTE: revisar la lista de clientes del panel de Pi-hole y el DNS que reparte el router].
 4. **Listas de bloqueo añadidas:**
     Actualmente uso la lista por defecto de pi-hole
+
 
 ## Cómo comprobar que funciona
 Desde mi PC con Windows, preguntando directamente a la Pi (192.168.1.111):
