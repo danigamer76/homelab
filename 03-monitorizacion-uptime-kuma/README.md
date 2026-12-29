@@ -26,7 +26,7 @@ Activé en Docker Desktop el arranque al iniciar sesión, para que Uptime Kuma v
 
 Reintentos antes de avisar: [2]. El aviso se envía a un bot de Telegram propio. El token del bot no está en este repositorio.
 
-![Panel de Uptime Kuma](../images/uptime-kuma-monitores.png)
+![Panel de Uptime Kuma](../images/uptime-kuma-monitores.jpeg)
 
 ## Prueba de alerta
 La prueba deja la red sin DNS unos minutos, así que la hice cuando no molestaba.
