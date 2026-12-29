@@ -11,7 +11,7 @@ Que la Pi envíe sus logs del sistema al PC para no guardarlos solo en la microS
 ## Pasos
 1. IP fija del PC: `192.168.1.113` (configurada a mano en Windows).
 2. Receptor: Visual Syslog Server 1.6.4, que escucha en el puerto 514 por UDP y TCP.
-3. En la Pi, rsyslog [ya estaba instalado / lo instalé con `apt install rsyslog`].
+3. En la Pi, rsyslog no venía instalado. Lo instalé con `sudo apt update && sudo apt install -y rsyslog`.
 4. Archivo `/etc/rsyslog.d/50-remoto.conf` con la línea `*.* @@192.168.1.113:514` (TCP).
 5. Validé la configuración con `sudo rsyslogd -N1` y reinicié con `sudo systemctl restart rsyslog`.
 
@@ -33,7 +33,7 @@ Que la Pi envíe sus logs del sistema al PC para no guardarlos solo en la microS
 El registro de consultas DNS de Pi-hole, porque muestra la navegación de toda la casa.
 
 ## Problemas y soluciones
-Ninguno relevante
+- **rsyslog no estaba instalado en la Pi.** Las versiones recientes de Raspberry Pi OS guardan los logs solo en el journal de systemd, sin rsyslog. Lo instalé con `apt` antes de crear el archivo de reenvío.
 
 ## Qué aprendí
 - Centralizar logs permite ver lo que pasa en un servidor sin entrar en él, y conservarlo si la tarjeta de la Pi falla.
