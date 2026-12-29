@@ -26,7 +26,7 @@ Activé en Docker Desktop el arranque al iniciar sesión, para que Uptime Kuma v
 
 Reintentos antes de avisar: [2]. El aviso se envía a un bot de Telegram propio. El token del bot no está en este repositorio.
 
-![Panel de Uptime Kuma](../images/uptime-kuma-monitores.jpeg)
+![Panel de Uptime Kuma](../images/uptime-kuma-monitores.png)
 
 ## Prueba de alerta
 La prueba deja la red sin DNS unos minutos, así que la hice cuando no molestaba.
@@ -34,7 +34,7 @@ La prueba deja la red sin DNS unos minutos, así que la hice cuando no molestaba
 2. Monitores que pasaron a rojo: DNS,HTTPS y TCP Port. El Ping se mantuvo en verde.
 3. Arranqué el servicio con `sudo systemctl start pihole-FTL` a las 22:48.
 
-![Avisos de Telegram durante la prueba](../images/uptime-kuma-telegram-alertas.png)
+![Avisos de Telegram durante la prueba](../images/uptime-kuma-telegram-alertas.jpeg)
 
 ## Problemas y soluciones
 - **Docker no arrancaba el contenedor.** El primer `docker run` dio `failed to connect to the docker API`. El motor de Docker no estaba en marcha: abrí Docker Desktop, esperé a que arrancara, comprobé con `docker info` y repetí el comando. Después activé el inicio automático de Docker Desktop, para que Uptime Kuma vuelva solo tras reiniciar el PC.
